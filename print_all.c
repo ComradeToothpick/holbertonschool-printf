@@ -1,83 +1,52 @@
-#include <stdlib.h>
-#include <stdarg.h>
+#include "variadic_functions.h"
 #include <stdio.h>
-#include <stddef.h>
-#include "main.h"
+#include <stdarg.h>
 
 /**
- * print_all - Prints any number of arguments of any type
- * @format: The character types listed in string form
+ * print_all - prints anything
+ * @format: list of types of args
+ *
+ * Return void
  */
 void print_all(const char * const format, ...)
 {
-	va_list list;
-	int i, length, code;
-	char c;
+va_list args;
+unsigned int i = 0;
+char *str, *sep = "";
 
-	if (format == NULL)
-	{
-		printf("\n");
-		return;
-	}
-	i = 0;
-	c = '0';
-	length = 0;
-	while (c != 0)
-	{
-		c = *(format + length);
-		length++;
-	}
-	va_start(list, format);
-	while (i < length - 2)
-	{
-		code = handle_cases(&list, i, format);
-		switch (code)
-		{
-		case 0:
-			printf(", ");
-			break;
-		}
-		i++;
-	}
-	handle_cases(&list, i, format);
-	printf("\n");
-}
+va_start(args, format);
 
-/**
- * handle_cases - Handles the different cases of the format characters
- * and prints them
- * @list: The memory address of the started list of arguments
- * @i: The index of the char in format to check
- * @format: The string containing the format of the arguments to print them as
- * Return: 0 on success, 1 if *(format + i) is not a valid format char
- */
-int handle_cases(va_list *list, int i, const char * const format)
+while (format != NULL && format[i] != '\0')
 {
-	char c, *str;
 
-	c = *(format + i);
-	switch (c)
-	{
-	case 'c':
-		printf("%c", va_arg(*list, int));
-		break;
-	case 'i':
-		printf("%d", va_arg(*list, int));
-		break;
-	case 'f':
-		printf("%f", va_arg(*list, double));
-		break;
-	case 's':
-		str = va_arg(*list, char *);
-		if (str == NULL)
-		{
-			printf("(nil)");
-			break;
-		}
-		printf("%s", str);
-		break;
-	default:
-		return (1);
-	}
-	return (0);
+switch (format[i])
+{
+case 'c':
+printf("%s%c", sep, va_arg(args, int));
+sep = ", ";
+break;
+
+case 'i':
+printf("%s%d", sep, va_arg(args, int));
+sep = ", ";
+break;
+
+case 'f':
+printf("%s%f", sep, va_arg(args, double));
+sep = ", ";
+break;
+
+case 's':
+str = va_arg(args, char *);
+if (str == NULL)
+str = "(nil)";
+
+printf("%s%s", sep, str);
+sep = ", ";
+break;
+}
+i++;
+}
+va_end(args);
+printf("\n");
 }
