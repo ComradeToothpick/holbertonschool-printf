@@ -77,19 +77,19 @@ int handle_cases(va_list *list, int *i, const char *format, bool *primed)
 			*i += 1;
 			return temp;
 		case 's':
-      str = va_arg(*list, char *);
-      *i += 1;
-      return (write(1, str, _strlen(str)));
+			str = va_arg(*list, char *);
+			*i += 1;
+			return (write(1, str, _strlen(str)));
 		case 'i':
 			temp = va_arg(*list, int);
 			str = (_int_to_str(temp));
 			*i += 1;
-      return (write(1, str, _strlen(str)));
+			return (write(1, str, _strlen(str)));
 		case 'd':
 			temp = va_arg(*list, int);
 			str = (_int_to_str(temp));
 			*i += 1;
-      return (write(1, str, _strlen(str)));
+			return (write(1, str, _strlen(str)));
 		case '%':
 			*i += 1;
 			return (write(1, &"%", 1));
@@ -185,30 +185,23 @@ int _strlen(char *str)
  */
 char * _int_to_str(int num)
 {
-char *str;
-int counter, j;
-char newchar;
-int i = 0;
-int countercpy = 0;
+	char *str;
+	int counter, j;
+	char newchar;
+	int i = 0;
+	int countercpy = 0;
 
-for (counter = 1; counter < num; counter *= 10)
-countercpy++;
-
-
-str = malloc(countercpy);
-
-
-while (counter > 1)
-{
-counter /= 10;
-
-j = (num - num % counter)/counter;
-num -= j * counter;
-
-newchar = j + '0';
-str[i] = newchar;
-i++;
-}
-
-return (str);
+	for (counter = 1; counter < num; counter *= 10)
+		countercpy++;
+	str = malloc(countercpy);
+	while (counter > 1)
+	{
+		counter /= 10;
+		j = (num - num % counter)/counter;
+		num -= j * counter;
+		newchar = j + '0';
+		str[i] = newchar;
+		i++;
+	}
+	return (str);
 }
