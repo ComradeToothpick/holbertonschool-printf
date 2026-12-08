@@ -39,13 +39,12 @@ int _printf(const char *format, ...)
 	va_start(list, format);
 	while (i < len)
 	{
-		write_len = handle_cases(&list, i, format, &primed);
+		write_len = handle_cases(&list, &i, format, &primed);
 		if (write_len == -1)
 		{
 			return (-1);
 		}
 		total_write_len += write_len;
-		i += write_len;
 	}
 	va_end(list);
 	return (total_write_len);
@@ -61,12 +60,12 @@ int _printf(const char *format, ...)
  * just read a flag character
  * Return: The number of characters (bytes) written to stdout, or -1 on fail
  */
-int handle_cases(va_list *list, int i, const char *format, bool *primed)
+int handle_cases(va_list *list, int *i, const char *format, bool *primed)
 {
 	char c, *str, c_write;
-	int len, i_write;
+	int len, temp;
 
-	c = *(format + i);
+	c = *(format + *i);
 	if (*primed)
 	{
 		*primed = false;
@@ -74,44 +73,54 @@ int handle_cases(va_list *list, int i, const char *format, bool *primed)
 		{
 		case 'c':
 			c_write = va_arg(*list, int);
-			return (write(1, &c_write, 1));
+			temp = write(1, &c_write, 1);
+			*i += 1;
+			return temp;
 		case 's':
-			str = va_arg(*list, char *);
-			write(1, str, _strlen(str));
-			return (1);
+      str = va_arg(*list, char *);
+      *i += 1;
+      return (write(1, str, _strlen(str)));
 		case 'i':
-			i_write = va_arg(*list, int);
-			str = (_int_to_str(i_write));
-			(write(1, str, _strlen(str)));
-			return (1);
+			temp = va_arg(*list, int);
+			str = (_int_to_str(temp));
+			*i += 1;
+      return (write(1, str, _strlen(str)));
 		case 'd':
-			i_write = va_arg(*list, int);
-			str = (_int_to_str(i_write));
-			(write(1, str, _strlen(str)));
-			return (1);
+			temp = va_arg(*list, int);
+			str = (_int_to_str(temp));
+			*i += 1;
+      return (write(1, str, _strlen(str)));
 		case '%':
+			*i += 1;
 			return (write(1, &"%", 1));
 		case '\0':
+			*i += 1;
 			return (write(1, &"%", 1));
 		default:
-			len = chars_to_write(i, format);
+			len = chars_to_write(*i, format);
 			if (write(1, &"%", 1) == -1)
 			{
 				return (-1);
 			}
-			return (write(1, format + i, len));
+			temp = (write(1, format + *i, len));
+			*i += len + 1;
+			return (temp + 1);
 		}
 	}
 	switch (c)
 	{
 		case '%':
 			*primed = true;
-			return (1);
+			*i += 1;
+			return (0);
 		case '\0':
+			*i += 1;
 			return (0);
 		default:
-			len = chars_to_write(i, format);
-			return (write(1, format + i, len));
+			len = chars_to_write(*i, format);
+			temp = (write(1, format + *i, len));
+			*i += temp;
+			return (temp);
 	}
 }
 
@@ -130,11 +139,10 @@ int chars_to_write(int i, const char *format)
 	c = '0';
 	while (c != 0 && c != '%')
 	{
-		c = *(format + i);
+		c = *(format + i + len);
 		if (c != 0 && c != '%')
 		{
 			len++;
-			i++;
 		}
 	}
 	return (len);
