@@ -186,22 +186,31 @@ int _strlen(char *str)
 char * _int_to_str(int num)
 {
 	char *str;
-	int counter, j;
+	int pow_ten, temp, sign;
 	char newchar;
 	int i = 0;
-	int countercpy = 0;
+	int length = 0;
 
-	for (counter = 1; counter < num; counter *= 10)
-		countercpy++;
-	str = malloc(countercpy);
-	while (counter > 1)
+	sign = 1;
+	if (num < 0)
 	{
-		counter /= 10;
-		j = (num - num % counter)/counter;
-		num -= j * counter;
-		newchar = j + '0';
+		sign = -1;
+		length++;
+		i++;
+	}
+	for (pow_ten = 1; pow_ten < sign * num; pow_ten *= 10)
+		length++;
+	str = malloc(length);
+	while (pow_ten > 1)
+	{
+		pow_ten /= 10;
+		temp = sign * (num - num % pow_ten)/pow_ten;
+		num -= sign * temp * pow_ten;
+		newchar = temp + '0';
 		str[i] = newchar;
 		i++;
 	}
+	if (sign == -1)
+		str[0] = '-';
 	return (str);
 }
