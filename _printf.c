@@ -64,7 +64,7 @@ int _printf(const char *format, ...)
 int handle_cases(va_list *list, int i, const char *format, bool *primed)
 {
 	char c, *str, c_write;
-	int len;
+	int len, i_write;
 
 	c = *(format + i);
 	if (*primed)
@@ -78,6 +78,16 @@ int handle_cases(va_list *list, int i, const char *format, bool *primed)
 		case 's':
 			str = va_arg(*list, char *);
 			write(1, str, _strlen(str));
+			return (1);
+		case 'i':
+			i_write = va_arg(*list, int);
+			str = (_int_to_str(i_write));
+			(write(1, str, _strlen(str)));
+			return (1);
+		case 'd':
+			i_write = va_arg(*list, int);
+			str = (_int_to_str(i_write));
+			(write(1, str, _strlen(str)));
 			return (1);
 		case '%':
 			return (write(1, &"%", 1));
@@ -156,4 +166,41 @@ int _strlen(char *str)
 		}
 	}
 	return (i);
+}
+
+/**
+ * int_to_str - converts integer to string
+ * @num: the input
+ * @str: the string int turns into
+ *
+ * Return: the string int turns into
+ */
+char * _int_to_str(int num)
+{
+char *str;
+int counter, j;
+char newchar;
+int i = 0;
+int countercpy = 0;
+
+for (counter = 1; counter < num; counter *= 10)
+countercpy++;
+
+
+str = malloc(countercpy);
+
+
+while (counter > 1)
+{
+counter /= 10;
+
+j = (num - num % counter)/counter;
+num -= j * counter;
+
+newchar = j + '0';
+str[i] = newchar;
+i++;
+}
+
+return (str);
 }
