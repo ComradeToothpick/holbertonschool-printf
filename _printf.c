@@ -78,6 +78,8 @@ int handle_cases(va_list *list, int *i, const char *format, bool *primed)
 			return temp;
 		case 's':
 			str = va_arg(*list, char *);
+			if (str == NULL)
+			str = "(null)";	
 			*i += 1;
 			return (write(1, str, _strlen(str)));
 		case 'i':
