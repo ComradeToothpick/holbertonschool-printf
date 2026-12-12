@@ -1,0 +1,58 @@
+.TH _PRINTF 3 "December 2026" "1.0" "_printf Manual Page"
+
+.SH NAME
+.B _printf
+is a function that produces output according to a
+.I format
+and writes it into the standard output
+.I (stdout)
+.
+
+.SH SYNOPSIS
+.nf
+#include "main.h"
+.PP
+int _printf(const char *format, ...);
+.fi
+
+.SH DESCRIPTION
+_printf prints an output according to a format string and writes that output into the standard output. Format is a character string, composed of zero or more directives. Program can handle the following conversion specifiers.
+.PP
+.SS Conversion specifiers
+.TP
+.B %c
+Prints a single character.
+.TP
+.B %s
+Prints a string.
+.TP
+.B %%
+Prints a literal percent sign.
+.TP
+.B %i
+Prints an integer.
+.TP
+.B %d
+Prints a decimal.
+
+.SH RETURN VALUE
+Returns the number of characters printed (excluding the terminating null byte in strings), or -1 on error.
+
+.SH EXAMPLE
+.nf
+_printf("Hello %s%c\en", "world", '!');
+.PP
+Hello world!
+.fi
+
+.SH OPTIONS
+This program does not use any options, however, the conversion specifiers can control its behavior.
+
+.SH BUGS
+There are not any known bugs as of yet. Please reach out to 15695@holbertonstudents.com or (Henry email) to report discovered bugs.
+
+.SH AUTHOR
+Henry Spencer (email), Vina Ashrafi (15695@holbertonstudents.com)
+
+.SH SEE ALSO
+.BR printf (3)

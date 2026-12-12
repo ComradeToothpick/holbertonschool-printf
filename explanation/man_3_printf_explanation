@@ -1,0 +1,98 @@
+/**
+ *.TH - title heading including the below in order.
+ * name of program: _PRINTF
+ * section number: section 3, C library functions
+ * center footer: when it was written
+ * left footer: version number
+ * center header: what the document is
+ *
+ * .SH - section header
+ * .B - bold
+ * .I - italic, however shown as underlined text in the terminal
+ * .SS -  sub section heading
+ * .PP -  new paragraph
+ * .TP - tagged paragraph
+ * .nf - no filling. filling turns off so text is shown exactly as written with same spacing, indentation, etc. specially usefull for code.
+ * .fi - filling back on
+ * .BR - makes every other argument bold, starting with the first one. Arguments are seperated by space, however the output has no space unless space is added inside "".
+ */
+
+.TH _PRINTF 3 "December 2026" "1.0" "_printf Manual Page"
+
+/**
+ * This is the name of the program, followed by a short (read: short) description of what it does or what the name stands for if it is in an acronym. This will be read by apropos, man -k, makewhatis and whatis.
+ */
+.SH NAME
+.B _printf
+is a function that produces output according to a 
+.I format
+, and writes it into the standard output 
+I. (stdout)
+.
+
+/**
+ * Basically, this is the syntax used to run your program from the command line. An example would be like: foo [-d] [-e] [ -f filename]
+ */
+.SH SYNOPSIS
+.nf
+#include "main.h"
+.PP
+int _printf(const char *format, ...);
+.fi
+
+/**
+ * This is where you describe what the program does. Because this is what the user is most likely going to look at first, it is important that this section is clear. If the user does not understand what is written here, you can expect your inbox to be filled with emails.
+ */
+.SH DESCRIPTION
+_printf prints an output according to a format string and writes that output into the standard output. Format is a character string, composed of zero or more directives.
+Program can handle the following conversion specifiers.
+.PP
+.SS Conversion specifiers
+.TP
+.B %c
+Prints a single character.
+.TP
+.B %s
+Prints a string.
+.TP
+.B %%
+Prints a literal percent sign.
+.TP
+.B %i
+Prints an integer.
+.TP
+.B %d
+Prints a decimal.
+
+.SH RETURN VALUE
+Returns the number of characters printed (excluding the terminating null byte in strings), or -1 on error.
+
+.SH EXAMPLE
+.nf
+_printf("Hello %s%c\en", "world", '!');
+Hello world!
+.fi
+
+ /**
+  * If your program uses options, as in the above SYNOPSIS section, this is where you explain what each option does. For instance, what does [-d] do when it is given as an argument to program foo? Explain here.
+  */
+.SH OPTIONS
+This program does not use any options, however, the conversion specifiers can control its behavior.
+
+ /*
+  * if there are any bugs in your program, or anything that does not work the way you want it to, put it here so the user knows
+  */
+.SH BUGS
+There are not any known bugs as of yet. Please reach out to 15695@holbertonstudents.com or (Henry email) to report discovered bugs.
+
+/**
+ * Your name followed by your email address. Your email address is important here for a couple of reasons. Firstly, people can give you bug reports so you can fix up your program. Secondly, if you get stupid emails, you can reply with RTFM
+ */
+.SH AUTHOR
+Henry Spencer (email), Vina Ashrafi (15695@holbertonstudents.com)
+
+/**
+ * If your program is related in a way to another program, specify the program's name here, followed by its section number. For instance, program foo is a text editor. You might want to make references to say, the vi text editor as: vi(1)
+ */
+.SH SEE ALSO
+.BR printf (3)
