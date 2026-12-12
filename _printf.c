@@ -65,6 +65,7 @@ int handle_cases(va_list *list, int *i, const char *format, bool *primed)
 {
 	char c, *str, c_write;
 	int len, temp;
+	unsigned long int u_temp;
 
 	c = *(format + *i);
 	if (*primed)
@@ -96,6 +97,21 @@ int handle_cases(va_list *list, int *i, const char *format, bool *primed)
 		case '%':
 			*i += 1;
 			return (write(1, &"%", 1));
+		case 'x':
+			u_temp = va_arg(*list, unsigned long int);
+			str = _int_to_hex(u_temp, false);
+			*i += 1;
+			return (write(1, str, _strlen(str)));
+		case 'X':
+			u_temp = va_arg(*list, unsigned long int);
+			str = _int_to_hex(u_temp, true);
+			*i += 1;
+			return (write(1, str, _strlen(str)));
+		case 'o':
+			u_temp = va_arg(*list, unsigned long int);
+			str = _int_to_octal(u_temp);
+			*i += 1;
+			return (write(1, str, _strlen(str)));
 		case '\0':
 			*i += 1;
 			return (-1);
@@ -125,95 +141,4 @@ int handle_cases(va_list *list, int *i, const char *format, bool *primed)
 			*i += temp;
 			return (temp);
 	}
-}
-
-/**
- * chars_to_write - Gets the number of chars to write, terminates on a % or \0
- * @i: The position in the format string
- * @format: The string to collect the length from
- * Return: The number of characters to write to stdout
- */
-int chars_to_write(int i, const char *format)
-{
-	char c;
-	int len;
-
-	len = 0;
-	c = '0';
-	while (c != 0 && c != '%')
-	{
-		c = *(format + i + len);
-		if (c != 0 && c != '%')
-		{
-			len++;
-		}
-	}
-	return (len);
-}
-
-/**
- * _strlen - collects the length of a string, excluding the \0 at the end
- * @str: The string to get the length of
- * Return: The number of non \0 characters in the char array str, or -1 on fail
- */
-int _strlen(char *str)
-{
-	int i;
-	char c;
-
-	if (str == NULL)
-	{
-		return (-1);
-	}
-
-	i = 0;
-	c = '0';
-	while (c != 0)
-	{
-		c = *(str + i);
-		if (c != 0)
-		{
-			i++;
-		}
-	}
-	return (i);
-}
-
-/**
- * int_to_str - converts integer to string
- * @num: the input
- * @str: the string int turns into
- *
- * Return: the string int turns into
- */
-char * _int_to_str(long int num)
-{
-	char *str;
-	long int pow_ten, temp, sign;
-	char newchar;
-	int i = 0;
-	int length = 1;
-
-	sign = 1;
-	if (num < 0)
-	{
-		sign = -1;
-		length++;
-		i++;
-	}
-	for (pow_ten = 10; pow_ten <= sign * num; pow_ten *= 10)
-		length++;
-	str = malloc(length);
-	while (pow_ten > 1)
-	{
-		pow_ten /= 10;
-		temp = sign * (num - num % pow_ten)/pow_ten;
-		num -= sign * temp * pow_ten;
-		newchar = temp + '0';
-		str[i] = newchar;
-		i++;
-	}
-	if (sign == -1)
-		str[0] = '-';
-	return (str);
 }
