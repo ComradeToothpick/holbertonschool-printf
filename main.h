@@ -8,5 +8,7 @@ int _strlen(char *str);
 int handle_cases(va_list *list, int *i, const char *format, bool *primed);
 int chars_to_write(int i, const char *format);
 char * _int_to_str(long int num);
+char * _int_to_octal(unsigned long int num);
+char * _int_to_hex(unsigned long int num, bool caps);
 
 #endif
