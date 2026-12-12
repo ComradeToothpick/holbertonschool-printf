@@ -42,6 +42,7 @@ int _printf(const char *format, ...)
 		write_len = handle_cases(&list, &i, format, &primed);
 		if (write_len == -1)
 		{
+			va_end(list);
 			return (-1);
 		}
 		total_write_len += write_len;
@@ -84,12 +85,12 @@ int handle_cases(va_list *list, int *i, const char *format, bool *primed)
 			return (write(1, str, _strlen(str)));
 		case 'i':
 			temp = va_arg(*list, int);
-			str = (_int_to_str(temp));
+			str = (_int_to_str((long int) temp));
 			*i += 1;
 			return (write(1, str, _strlen(str)));
 		case 'd':
 			temp = va_arg(*list, int);
-			str = (_int_to_str(temp));
+			str = (_int_to_str((long int) temp));
 			*i += 1;
 			return (write(1, str, _strlen(str)));
 		case '%':
@@ -97,7 +98,7 @@ int handle_cases(va_list *list, int *i, const char *format, bool *primed)
 			return (write(1, &"%", 1));
 		case '\0':
 			*i += 1;
-			return (write(1, &"%", 1));
+			return (-1);
 		default:
 			len = chars_to_write(*i, format);
 			if (write(1, &"%", 1) == -1)
@@ -114,7 +115,7 @@ int handle_cases(va_list *list, int *i, const char *format, bool *primed)
 		case '%':
 			*primed = true;
 			*i += 1;
-			return (0);
+			return (handle_cases(list, i, format, primed));
 		case '\0':
 			*i += 1;
 			return (0);
@@ -185,13 +186,13 @@ int _strlen(char *str)
  *
  * Return: the string int turns into
  */
-char * _int_to_str(int num)
+char * _int_to_str(long int num)
 {
 	char *str;
-	int pow_ten, temp, sign;
+	long int pow_ten, temp, sign;
 	char newchar;
 	int i = 0;
-	int length = 0;
+	int length = 1;
 
 	sign = 1;
 	if (num < 0)
@@ -200,7 +201,7 @@ char * _int_to_str(int num)
 		length++;
 		i++;
 	}
-	for (pow_ten = 1; pow_ten < sign * num; pow_ten *= 10)
+	for (pow_ten = 10; pow_ten <= sign * num; pow_ten *= 10)
 		length++;
 	str = malloc(length);
 	while (pow_ten > 1)
