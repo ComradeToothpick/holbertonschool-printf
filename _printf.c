@@ -204,7 +204,7 @@ char * _int_to_str(long int num)
 	for (pow_ten = 10; pow_ten <= sign * num; pow_ten *= 10)
 		length++;
 	str = malloc(length);
-		if (str == NULL)
+	if (str == NULL)
 		return (NULL);
 	while (pow_ten > 1)
 	{
