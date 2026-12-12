@@ -49,10 +49,10 @@ Hello world!
 This program does not use any options, however, the conversion specifiers can control its behavior.
 
 .SH BUGS
-There are not any known bugs as of yet. Please reach out to 15695@holbertonstudents.com or (Henry email) to report discovered bugs.
+There are not any known bugs as of yet. Please reach out to 15695@holbertonstudents.com or hwspencer@hotmail.com to report discovered bugs.
 
 .SH AUTHOR
-Henry Spencer (email), Vina Ashrafi (15695@holbertonstudents.com)
+Henry Spencer (hwspencer@hotmail.com), Vina Ashrafi (15695@holbertonstudents.com)
 
 .SH SEE ALSO
 .BR printf (3)
