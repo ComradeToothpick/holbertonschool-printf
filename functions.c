@@ -68,23 +68,24 @@ int _strlen(char *str)
  */
 char * _int_to_str(long int num)
 {
-	char *str;
+	char *output;
 	long int pow_ten, temp, sign;
 	char newchar;
-	int i = 0;
-	int length = 1;
+	unsigned int len, i;
 
+	i = 0;
+	len = 1;
 	sign = 1;
 	if (num < 0)
 	{
 		sign = -1;
-		length++;
+		len++;
 		i++;
 	}
 	for (pow_ten = 10; pow_ten <= sign * num; pow_ten *= 10)
-		length++;
-	str = malloc(length);
-	if (str == NULL)
+		len++;
+	output = malloc((len + 1) * sizeof(char));
+	if (output == NULL)
 		return (NULL);
 	while (pow_ten > 1)
 	{
@@ -92,12 +93,13 @@ char * _int_to_str(long int num)
 		temp = sign * (num - num % pow_ten)/pow_ten;
 		num -= sign * temp * pow_ten;
 		newchar = temp + '0';
-		str[i] = newchar;
+		output[i] = newchar;
 		i++;
 	}
 	if (sign == -1)
-		str[0] = '-';
-	return (str);
+		output[0] = '-';
+	output[len] = 0;
+	return (output);
 }
 
 /**
@@ -110,10 +112,10 @@ char * _int_to_str(long int num)
 char *_int_to_octal(unsigned long int num)
 {
 	unsigned long int pow_eight, temp;
-	int len, i;
+	unsigned int len, i;
 	char *output;
 
-	len = 0;
+	len = 1;
 	i = 0;
 	pow_eight = 8;
 	temp = 0;
@@ -122,7 +124,7 @@ char *_int_to_octal(unsigned long int num)
 		pow_eight *= 8;
 		len++;
 	}
-	output = malloc(len);
+	output = malloc((len + 1) * sizeof(char));
 	if (output == NULL)
 		return (NULL);
 	while (pow_eight > 1)
@@ -133,6 +135,7 @@ char *_int_to_octal(unsigned long int num)
 		output[i] = temp + '0';
 		i++;
 	}
+	output[len] = 0;
 	return (output);
 }
 
@@ -148,10 +151,10 @@ char *_int_to_hex(unsigned long int num, bool caps)
 {
 	char newchar;
 	unsigned long int pow_sixteen, temp;
-	int len, i;
+	unsigned int len, i;
 	char *output;
 
-	len = 0;
+	len = 1;
 	i = 0;
 	pow_sixteen = 16;
 	temp = 0;
@@ -160,7 +163,7 @@ char *_int_to_hex(unsigned long int num, bool caps)
 		pow_sixteen *= 16;
 		len++;
 	}
-	output = malloc(len);
+	output = malloc((len + 1) * sizeof(char));
 	if (output == NULL)
 		return (NULL);
 	while (pow_sixteen > 1)
@@ -177,5 +180,6 @@ char *_int_to_hex(unsigned long int num, bool caps)
 		output[i] = newchar;
 		i++;
 	}
+	output[len] = 0;
 	return (output);
 }
