@@ -1,3 +1,48 @@
 # _printf #
-Known issues
- - _printf does not always return the correct number of characters written to stdout, as the cases where a va_arg is used sometimes print more than 1 character (%s) but handle_cases only returns 1.
+
+## Project overview
+In this project, we were tasked with creating our very own printf function _printf. 
+
+## How it works
+_printf is a function that prints an output according to a format and writes it into the standard output (stdout). Format is a character string, composed of zero or more directives.
+
+### Prototype
+is int _printf(const char *format, ...); Stored in "main.h"
+
+### What it can handle
+The program can handle the following conversion specifiers:
+* %c
+Prints a single character.
+* %s
+Prints a string.
+* %%
+Prints a literal percent sign.
+* %i
+Prints an integer.
+* %d
+Prints a decimal.
+* %o
+Prints octal (base-8) integers.
+* %x 
+Prints lower case hexadecimals.
+* %X
+Prints upper case hexadecimals.
+
+### Return
+Returns the number of characters printed (excluding the terminating null byte in strings), or -1 on error.
+
+## Usage
+#### Example code:
+```sh
+_printf("Hello %s%c\en", "world", '!');
+```
+#### Output:
+Hello world!
+
+#### To run the man page:
+```sh
+man ./man_3_printf
+```
+## Authors
+Henry Spencer - (hwspencer@hotmail.com)
+Vina Ashrafi - (15695@holbertonstudents.com)
