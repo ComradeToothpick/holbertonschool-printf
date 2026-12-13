@@ -182,12 +182,20 @@ int handle_uli(char c, va_list *list, int *i, const char *format)
 			str = _int_to_octal(u_temp);
 			*i += 1;
 			return (free_write(1, str, _strlen(str)));
+		case 'u':
+			u_temp = va_arg(*list, unsigned long int);
+			str = _unsigned_to_str(u_temp);
+			*i += 1;
+			return (free_write(1, str, _strlen(str)));
+		case 'b':
+			u_temp = va_arg(*list, unsigned long int);
+			str = _int_to_binary(u_temp);
+			*i += 1;
+			return (free_write(1, str, _strlen(str)));
 		default:
 			len = chars_to_write(*i, format);
 			if (write(1, &"%", 1) == -1)
-			{
 				return (-1);
-			}
 			temp = (write(1, format + *i, len));
 			*i += len + 1;
 			return (temp + 1);
