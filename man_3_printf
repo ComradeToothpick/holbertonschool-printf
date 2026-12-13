@@ -34,6 +34,15 @@ Prints an integer.
 .TP
 .B %d
 Prints a decimal.
+.TP
+.B %o
+Prints octal (base-8) integers.
+.TP
+.B %x 
+Prints lower case hexadecimals.
+.TP
+.B %X
+Prints upper case hexadecimals.
 
 .SH RETURN VALUE
 Returns the number of characters printed (excluding the terminating null byte in strings), or -1 on error.
