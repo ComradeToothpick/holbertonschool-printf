@@ -35,6 +35,12 @@ Prints an integer.
 .B %d
 Prints a decimal.
 .TP
+.B %u
+Prints an unsigned integer.
+.TP
+.B %b
+Prints binary (base-2) integers.
+.TP
 .B %o
 Prints octal (base-8) integers.
 .TP

@@ -21,6 +21,10 @@ Prints a literal percent sign.
 Prints an integer.
 * %d
 Prints a decimal.
+* %u
+Prints an unsigned integer.
+* %b
+Prints binary (base-2) integers.
 * %o
 Prints octal (base-8) integers.
 * %x 
