@@ -78,10 +78,21 @@ int main(void)
     printf("There is %i bytes in %i KB\n", 1024, 1);
     _printf("%i + %i = %i\n", INT_MIN, INT_MAX, (INT_MIN + INT_MAX));
     printf("%i + %i = %i\n", INT_MIN, INT_MAX, (INT_MIN + INT_MAX));
-    _printf("%d", 10000);
-    printf("%d", 10000);
-    _printf("%i", 10000);
-    printf("%i", 10000);
+    _printf("%d\n", 10000);
+    printf("%d\n", 10000);
+    _printf("%i\n", 10000);
+    printf("%i\n", 10000);
+    l = UINT_MAX + 1024;
+    _printf("%u\n", l);
+    printf("%u\n", l);
+    _printf("%o\n", l);
+    printf("%o\n", l);
+    _printf("%x\n", l);
+    printf("%x\n", l);
+    _printf("%X\n", l);
+    printf("%X\n", l);
+    _printf("%b\n", l);
+    printf("%b\n", l);
 
     return (0);
 }
