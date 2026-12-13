@@ -60,13 +60,12 @@ int _strlen(char *str)
 }
 
 /**
- * int_to_str - converts integer to string
+ * _int_to_str - converts integer to string
  * @num: the input
- * @str: the string int turns into
  *
  * Return: the string int turns into
  */
-char * _int_to_str(long int num)
+char *_int_to_str(long int num)
 {
 	char *output;
 	long int pow_ten, temp, sign;
@@ -90,7 +89,7 @@ char * _int_to_str(long int num)
 	while (pow_ten > 1)
 	{
 		pow_ten /= 10;
-		temp = sign * (num - num % pow_ten)/pow_ten;
+		temp = sign * (num - num % pow_ten) / pow_ten;
 		num -= sign * temp * pow_ten;
 		newchar = temp + '0';
 		output[i] = newchar;

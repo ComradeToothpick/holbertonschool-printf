@@ -63,68 +63,14 @@ int _printf(const char *format, ...)
  */
 int handle_cases(va_list *list, int *i, const char *format, bool *primed)
 {
-	char c, *str, c_write;
+	char c;
 	int len, temp;
-	unsigned long int u_temp;
 
 	c = *(format + *i);
 	if (*primed)
 	{
 		*primed = false;
-		switch (c)
-		{
-		case 'c':
-			c_write = va_arg(*list, int);
-			temp = write(1, &c_write, 1);
-			*i += 1;
-			return temp;
-		case 's':
-			str = va_arg(*list, char *);
-			if (str == NULL)
-			str = "(null)";	
-			*i += 1;
-			return (write(1, str, _strlen(str)));
-		case 'i':
-			temp = va_arg(*list, int);
-			str = (_int_to_str((long int) temp));
-			*i += 1;
-			return (free_write(1, str, _strlen(str)));
-		case 'd':
-			temp = va_arg(*list, int);
-			str = (_int_to_str((long int) temp));
-			*i += 1;
-			return (free_write(1, str, _strlen(str)));
-		case '%':
-			*i += 1;
-			return (write(1, &"%", 1));
-		case 'x':
-			u_temp = va_arg(*list, unsigned long int);
-			str = _int_to_hex(u_temp, false);
-			*i += 1;
-			return (free_write(1, str, _strlen(str)));
-		case 'X':
-			u_temp = va_arg(*list, unsigned long int);
-			str = _int_to_hex(u_temp, true);
-			*i += 1;
-			return (free_write(1, str, _strlen(str)));
-		case 'o':
-			u_temp = va_arg(*list, unsigned long int);
-			str = _int_to_octal(u_temp);
-			*i += 1;
-			return (free_write(1, str, _strlen(str)));
-		case '\0':
-			*i += 1;
-			return (-1);
-		default:
-			len = chars_to_write(*i, format);
-			if (write(1, &"%", 1) == -1)
-			{
-				return (-1);
-			}
-			temp = (write(1, format + *i, len));
-			*i += len + 1;
-			return (temp + 1);
-		}
+		return (handle_primed(c, list, i, format));
 	}
 	switch (c)
 	{
@@ -157,4 +103,93 @@ ssize_t free_write(int filedes, void *buf, size_t nbytes)
 	out = write(filedes, buf, nbytes);
 	free(buf);
 	return (out);
+}
+
+/**
+ * handle_primed - Handles the primed case of @c
+ * @c: The case to check
+ * @list: The list of arguments to pull from
+ * @i: The position in the format string
+ * @format: The pointer to the beginning of the format string
+ * Return: The number of characters successfully written to stdout
+ */
+int handle_primed(char c, va_list *list, int *i, const char *format)
+{
+	char *str, c_write;
+	int temp;
+
+	switch (c)
+	{
+	case 'c':
+		c_write = va_arg(*list, int);
+		*i += 1;
+		return (write(1, &c_write, 1));
+	case 's':
+		str = va_arg(*list, char *);
+		if (str == NULL)
+			str = "(null)";
+		*i += 1;
+		return (write(1, str, _strlen(str)));
+	case 'i':
+		temp = va_arg(*list, int);
+		str = (_int_to_str((long int) temp));
+		*i += 1;
+		return (free_write(1, str, _strlen(str)));
+	case 'd':
+		temp = va_arg(*list, int);
+		str = (_int_to_str((long int) temp));
+		*i += 1;
+		return (free_write(1, str, _strlen(str)));
+	case '%':
+		*i += 1;
+		return (write(1, &"%", 1));
+	case '\0':
+		*i += 1;
+		return (-1);
+	default:
+		return (handle_uli(c, list, i, format));
+	}
+}
+
+/**
+ * handle_uli - Handles previously unhandled cases of @c
+ * @c: The case to check
+ * @list: The list of arguments to pull from
+ * @i: The position in the format string
+ * @format: The pointer to the beginning of the format string
+ * Return: The number of characters successfully written to stdout
+ */
+int handle_uli(char c, va_list *list, int *i, const char *format)
+{
+	unsigned long int u_temp;
+	char *str;
+	int len, temp;
+
+	switch (c)
+	{
+		case 'x':
+			u_temp = va_arg(*list, unsigned long int);
+			str = _int_to_hex(u_temp, false);
+			*i += 1;
+			return (free_write(1, str, _strlen(str)));
+		case 'X':
+			u_temp = va_arg(*list, unsigned long int);
+			str = _int_to_hex(u_temp, true);
+			*i += 1;
+			return (free_write(1, str, _strlen(str)));
+		case 'o':
+			u_temp = va_arg(*list, unsigned long int);
+			str = _int_to_octal(u_temp);
+			*i += 1;
+			return (free_write(1, str, _strlen(str)));
+		default:
+			len = chars_to_write(*i, format);
+			if (write(1, &"%", 1) == -1)
+			{
+				return (-1);
+			}
+			temp = (write(1, format + *i, len));
+			*i += len + 1;
+			return (temp + 1);
+	}
 }
