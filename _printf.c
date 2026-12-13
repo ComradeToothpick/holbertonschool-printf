@@ -88,12 +88,12 @@ int handle_cases(va_list *list, int *i, const char *format, bool *primed)
 			temp = va_arg(*list, int);
 			str = (_int_to_str((long int) temp));
 			*i += 1;
-			return (write(1, str, _strlen(str)));
+			return (free_write(1, str, _strlen(str)));
 		case 'd':
 			temp = va_arg(*list, int);
 			str = (_int_to_str((long int) temp));
 			*i += 1;
-			return (write(1, str, _strlen(str)));
+			return (free_write(1, str, _strlen(str)));
 		case '%':
 			*i += 1;
 			return (write(1, &"%", 1));
@@ -101,17 +101,17 @@ int handle_cases(va_list *list, int *i, const char *format, bool *primed)
 			u_temp = va_arg(*list, unsigned long int);
 			str = _int_to_hex(u_temp, false);
 			*i += 1;
-			return (write(1, str, _strlen(str)));
+			return (free_write(1, str, _strlen(str)));
 		case 'X':
 			u_temp = va_arg(*list, unsigned long int);
 			str = _int_to_hex(u_temp, true);
 			*i += 1;
-			return (write(1, str, _strlen(str)));
+			return (free_write(1, str, _strlen(str)));
 		case 'o':
 			u_temp = va_arg(*list, unsigned long int);
 			str = _int_to_octal(u_temp);
 			*i += 1;
-			return (write(1, str, _strlen(str)));
+			return (free_write(1, str, _strlen(str)));
 		case '\0':
 			*i += 1;
 			return (-1);
@@ -141,4 +141,20 @@ int handle_cases(va_list *list, int *i, const char *format, bool *primed)
 			*i += temp;
 			return (temp);
 	}
+}
+
+/**
+ * free_write - Writes to @filedes @nbytes from @buf, then frees @buf
+ * @filedes: The destination to write to
+ * @buf: The address to write from
+ * @nbytes: The number of bytes to write from @buf
+ * Return: The number of bytes successfully written
+ */
+ssize_t free_write(int filedes, void *buf, size_t nbytes)
+{
+	ssize_t out;
+
+	out = write(filedes, buf, nbytes);
+	free(buf);
+	return (out);
 }
