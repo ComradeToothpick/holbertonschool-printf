@@ -11,5 +11,7 @@ char * _int_to_str(long int num);
 char * _int_to_octal(unsigned long int num);
 char * _int_to_hex(unsigned long int num, bool caps);
 ssize_t free_write(int filedes, void *buf, size_t nbytes);
+int handle_primed(char c, va_list *list, int *i, const char *format);
+int handle_uli(char c, va_list *list, int *i, const char *format);
 
 #endif
