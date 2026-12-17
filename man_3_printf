@@ -64,7 +64,13 @@ Hello world!
 This program does not use any options, however, the conversion specifiers can control its behavior.
 
 .SH BUGS
-There are not any known bugs as of yet. Please reach out to 15695@holbertonstudents.com or hwspencer@hotmail.com to report discovered bugs.
+The program incorectly handles overflow for Unsigned long int inputs, which include the %u, %x, %X, %b, and %o cases. 
+.nf
+It fails in:
+_printf("%u/b/o/x/X", l); where l is a long int equals to UINT_MAX + 1024
+.fi
+.PP
+Please reach out to 15695@holbertonstudents.com or hwspencer@hotmail.com to report other discovered bugs.
 
 .SH AUTHOR
 Henry Spencer (hwspencer@hotmail.com), Vina Ashrafi (15695@holbertonstudents.com)

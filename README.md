@@ -43,6 +43,13 @@ _printf("Hello %s%c\en", "world", '!');
 #### Output:
 Hello world!
 
+## Known bugs
+The program incorectly handles overflow for Unsigned long int inputs, which include the %u, %x, %X, %b, and %o cases.
+* It fails in:\
+_printf("%u/b/o/x/X", l); where l is a long int equals to UINT_MAX + 1024
+
+Please reach out to 15695@holbertonstudents.com or hwspencer@hotmail.com to report other discovered bugs.
+
 #### To run the man page:
 ```sh
 man ./man_3_printf
