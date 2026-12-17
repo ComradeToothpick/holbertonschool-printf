@@ -229,10 +229,9 @@ int handle_uli(char c, va_list *list, int *i, const char *format) /* the unhandl
 			if (write(1, &"%", 1) == -1)* /* this checks if printing a literal % would fail or not */
 				return (-1); /* return -1 if it fails */
 			temp = (write(1, format + *i, len)); /* other wise, get len number of bytes from the format[i], write into into terminal then return the number of bytes or characters and store it into temp.*/
-			*i += len + 1; /* the i position will go len times forward.*/
+			*i += len + 1; /* the i position will go len times forward plus the % .*/
 			return (temp + 1);
-			/* and it would return the number of characters to write_len in_printf */
-			/* I'm not sure about the + 1 in the last two lines */
+			/* and it would return the number of characters to write_len in_printf pluse the perceding % */
 		   
 	}
 }
